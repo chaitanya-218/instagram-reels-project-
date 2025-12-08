@@ -14,13 +14,14 @@ body{
     align-items: center;
     background-color: #161515;
     font-family: Arial, sans-serif;
+    overflow: hidden;
 }
 
 .reel-holder{
     position: relative;
     height: 100vh;
     width: 35vw;
-    overflow: hidden;
+    /* overflow: hidden; */
     background-color: #482e2e;
     border-radius: 20px;
 }
