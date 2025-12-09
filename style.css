@@ -14,26 +14,85 @@ body{
     align-items: center;
     background-color: #161515;
     font-family: Arial, sans-serif;
-    overflow: hidden;
+    padding: 50px;
 }
 
 .reel-holder{
+    height: 98vh;              /* changed from 100vh */
+    width: 38vw;
+    border-radius: 18px;
+    gap: 20px;
     position: relative;
-    height: 100vh;
-    width: 35vw;
-    /* overflow: hidden; */
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
     background-color: #482e2e;
-    border-radius: 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 .reel{
-    height: 100vh;
-    width: 35vw;
-    position: absolute;
+    position: relative;   
+    height: 100%;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-snap-align: start;
 }
-.reel img{
+.reel video{
     height: 100%;
     width: 100%;
     object-fit: cover;
+}
+
+.play-pause-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    color: white;
+    font-size: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.play-pause-btn i {
+
+    pointer-events: none;
+    margin-left: 6px; 
+}
+
+.reel.paused .play-pause-btn {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mute{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 8px;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+}
+.mute i{
+    pointer-events: none;
+}
+
+.mute:active{
+    transform: scale(1.2);
 }
 
 .info{
@@ -58,10 +117,11 @@ body{
 }
 
 .user img{
-    margin-left: 10px;
-    height: 50px;
-    width: 50px;
+    margin-left: 0.6rem;
+    height: 3.125rem;
+    width: 3.125rem;
     border-radius: 50%;
+    object-fit: cover;
 }
 .user button{
     padding: 5px 15px;
@@ -93,6 +153,7 @@ body{
     gap: 20px;
     color: white;
     font-weight: 500;
+    cursor: pointer;
 }
 .stats .icon{
     font-size: 24px;
@@ -100,6 +161,7 @@ body{
     flex-direction: column;
     align-items: center;
     gap: 5px;
+
 }
 .stats .icon h4{
     font-size: 14px;
@@ -110,4 +172,28 @@ body{
     cursor: pointer;
 }
 
+.likes i,
+.likes h4 {
+    pointer-events: none;
+}
 
+.shares i,
+.shares h4 {
+    pointer-events: none;
+}
+
+.comments i,
+.comments h4 {
+    pointer-events: none;
+}
+
+.love{
+    color: #ff0000;
+}
+
+@media (max-width: 768px) {
+    .reel-holder {
+        width: 45vw;
+        height: 95vh;
+    }
+}
